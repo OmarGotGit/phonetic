@@ -2,10 +2,12 @@
 
 ## Project Overview
 
-CLI app that helps Egyptian Arabic speakers improve German pronunciation through scientific phonetic analysis. The user says a German word, the app analyzes their pronunciation at the phoneme level, and gives feedback in Arabic explaining what was wrong and how to fix it.
+App that helps Egyptian Arabic speakers improve German pronunciation through scientific phonetic analysis. The user says a German word, the app analyzes their pronunciation at the phoneme level, and gives feedback explaining what was wrong and how to fix it.
+
+- **Backend:** Python (FastAPI) — phonetic analysis pipeline
+- **Mobile:** React Native (Expo) — user-facing app
 
 **Target user:** B2-level German speaker, native Egyptian Arabic, free practice mode.
-**Trajectory:** CLI prototype (stateless, single-word) → mobile app with persistence and SRS.
 
 ## Architecture
 
@@ -23,44 +25,20 @@ User microphone → Whisper+WhisperX (STT+alignment) → wav2vec2-phoneme (audio
                                         Arabic feedback with articulatory tips
 ```
 
-### Feedback language
-
-All user-facing text is in MSA Arabic (فصحى). MSA was chosen over Egyptian dialect because the phonetic/articulatory terminology is standardized in MSA and understood by all Arabic speakers.
-
-## Stack
-
-| Package | Purpose |
-|---|---|
-| `openai-whisper` + `whisperx` | Speech-to-text with word-level alignment |
-| `transformers` (wav2vec2) | Phoneme-level IPA extraction |
-| `parselmouth` | Formant analysis (F1/F2/F3) for vowel quality |
-| `librosa` | Audio loading, spectrograms |
-| `edge-tts` | Reference pronunciation generation |
-| `phonemizer` | German text → IPA transcription (espeak-ng backend) |
-| `py-fsrs` | Spaced repetition (future, when persistence is added) |
-| `sounddevice` / `soundfile` | Microphone recording and audio I/O |
-
 ## Commands
 
 ```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# espeak-ng must be installed separately (phonemizer backend)
-# Windows: download from https://github.com/espeak-ng/espeak-ng/releases
-# Linux: sudo apt install espeak-ng
-
-# Run the app
-python phonetic.py
-
-# Run with a specific word
-python phonetic.py --word "Übung"
+# Start backend API + Expo dev server (from mobile/)
+cd mobile && npm run dev
 
 # Run tests
 pytest tests/
 ```
 
 ## Lessons Learned
+
+- **wav2vec2 CTC is unreliable for German phoneme assessment.** Free CTC decoding outputs wrong phonemes; reference-guided scoring gives 0% because blank tokens dominate ~90% of frames; key phonemes like `ʏ` aren't in the model vocabulary. Replaced with Whisper-IPA + Formant hybrid: Whisper transcribes → phonemizer converts to IPA → edit-distance comparison, with Parselmouth formant analysis catching vowel quality errors that Whisper hides.
+- **`phoneme_extractor.py` is kept but not imported.** It may be useful for future experiments but is not part of the active pipeline.
 
 <!-- Add entries here as we discover things during development -->
 <!-- Format: **YYYY-MM-DD: Short title** — description of what we learned -->

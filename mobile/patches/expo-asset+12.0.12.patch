@@ -1,0 +1,56 @@
+diff --git a/node_modules/expo-asset/build/AssetUris.js b/node_modules/expo-asset/build/AssetUris.js
+index 54cc343..0f48040 100644
+--- a/node_modules/expo-asset/build/AssetUris.js
++++ b/node_modules/expo-asset/build/AssetUris.js
+@@ -33,25 +33,32 @@ export function getFileExtension(url) {
+  * to tell the OS to open the URLs in the the Expo client.
+  */
+ export function getManifestBaseUrl(manifestUrl) {
+-    const urlObject = new URL(manifestUrl);
+-    let nextProtocol = urlObject.protocol;
+-    // Change the scheme to http(s) if it is exp(s)
+-    if (nextProtocol === 'exp:') {
+-        nextProtocol = 'http:';
++    // Pure string manipulation to avoid mutating read-only URL
++    // properties in Hermes (protocol, pathname, search, hash are all getters).
++    let url = manifestUrl;
++    // Normalize exp(s):// to http(s)://
++    if (url.startsWith('exp://')) {
++        url = 'http://' + url.slice('exp://'.length);
+     }
+-    else if (nextProtocol === 'exps:') {
+-        nextProtocol = 'https:';
++    else if (url.startsWith('exps://')) {
++        url = 'https://' + url.slice('exps://'.length);
+     }
+-    urlObject.protocol = nextProtocol;
+-    // Trim filename, query parameters, and fragment, if any
+-    const directory = urlObject.pathname.substring(0, urlObject.pathname.lastIndexOf('/') + 1);
+-    urlObject.pathname = directory;
+-    urlObject.search = '';
+-    urlObject.hash = '';
+-    // The URL spec doesn't allow for changing the protocol to `http` or `https`
+-    // without a port set so instead, we'll just swap the protocol manually.
+-    return urlObject.protocol !== nextProtocol
+-        ? urlObject.href.replace(urlObject.protocol, nextProtocol)
+-        : urlObject.href;
++    // Strip fragment
++    const hashIdx = url.indexOf('#');
++    if (hashIdx !== -1) {
++        url = url.substring(0, hashIdx);
++    }
++    // Strip query string
++    const queryIdx = url.indexOf('?');
++    if (queryIdx !== -1) {
++        url = url.substring(0, queryIdx);
++    }
++    // Trim to directory (keep trailing slash)
++    const lastSlash = url.lastIndexOf('/');
++    const schemeEnd = url.indexOf('://');
++    if (lastSlash > schemeEnd + 2) {
++        url = url.substring(0, lastSlash + 1);
++    }
++    return url;
+ }
+ //# sourceMappingURL=AssetUris.js.map
+\ No newline at end of file
