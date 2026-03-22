@@ -8,7 +8,13 @@ import {
 } from "./api";
 import { useAudioRecorder } from "./useAudioRecorder";
 
-type AppState = "home" | "loading" | "ready" | "recording" | "analyzing" | "feedback";
+type AppState =
+  | "home"
+  | "loading"
+  | "ready"
+  | "recording"
+  | "analyzing"
+  | "feedback";
 
 function ScoreBadge({ score, color }: { score: number; color: string }) {
   const colorMap: Record<string, string> = {
@@ -61,8 +67,8 @@ function FeedbackCard({ result }: { result: PracticeResponse }) {
                 {error.reference != null && error.predicted != null
                   ? `[${error.reference}] → [${error.predicted}]`
                   : error.error_type === "deletion"
-                  ? `[${error.reference}] fehlt`
-                  : `[${error.predicted}] eingefügt`}
+                    ? `[${error.reference}] fehlt`
+                    : `[${error.predicted}] eingefügt`}
                 {" — "}
                 {error.description}
               </p>
@@ -82,7 +88,8 @@ function FeedbackCard({ result }: { result: PracticeResponse }) {
               <span className="formant-phoneme">[{f.phoneme}]</span>
               <p className="formant-text">{f.diagnosis_text}</p>
               <p className="formant-values">
-                F1: {Math.round(f.f1_measured)} Hz, F2: {Math.round(f.f2_measured)} Hz
+                F1: {Math.round(f.f1_measured)} Hz, F2:{" "}
+                {Math.round(f.f2_measured)} Hz
               </p>
             </div>
           ))}
@@ -114,7 +121,11 @@ export default function App() {
       setWord(w);
       setState("ready");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Wort konnte nicht geladen werden.");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Wort konnte nicht geladen werden.",
+      );
       setState("ready");
     }
   }, [difficulty]);
@@ -143,7 +154,9 @@ export default function App() {
         setResult(response);
         setState("feedback");
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Analyse fehlgeschlagen.");
+        setError(
+          err instanceof Error ? err.message : "Analyse fehlgeschlagen.",
+        );
         setState("ready");
       }
     } else {
@@ -151,7 +164,9 @@ export default function App() {
         await startRecording();
         setState("recording");
       } catch {
-        setError("Mikrofon-Zugriff verweigert. Bitte erlaube den Zugriff in den Browsereinstellungen.");
+        setError(
+          "Mikrofon-Zugriff verweigert. Bitte erlaube den Zugriff in den Browsereinstellungen.",
+        );
       }
     }
   };
@@ -179,12 +194,14 @@ export default function App() {
         <div className="difficulty-section">
           <p className="section-label">Schwierigkeitsgrad</p>
           <div className="difficulty-row">
-            {([
-              { label: "Stufe 1", value: 1 },
-              { label: "Stufe 2", value: 2 },
-              { label: "Stufe 3", value: 3 },
-              { label: "Alle", value: undefined },
-            ] as const).map((opt) => (
+            {(
+              [
+                { label: "Stufe 1", value: 1 },
+                { label: "Stufe 2", value: 2 },
+                { label: "Stufe 3", value: 3 },
+                { label: "Alle", value: undefined },
+              ] as const
+            ).map((opt) => (
               <button
                 key={opt.label}
                 className={`diff-btn ${difficulty === opt.value ? "selected" : ""}`}
@@ -263,7 +280,10 @@ export default function App() {
             {state === "feedback" && result && (
               <>
                 <FeedbackCard result={result} />
-                <div className="centered" style={{ marginTop: 8, marginBottom: 24 }}>
+                <div
+                  className="centered"
+                  style={{ marginTop: 8, marginBottom: 24 }}
+                >
                   <button className="primary-btn" onClick={loadWord}>
                     Nächstes Wort
                   </button>
