@@ -12,7 +12,7 @@ import librosa
 import numpy as np
 from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
 
-from src.config import WAV2VEC2_PHONEME_MODEL, SAMPLE_RATE
+from backend.config import WAV2VEC2_PHONEME_MODEL, SAMPLE_RATE
 
 # Lazy-loaded module globals
 _processor = None

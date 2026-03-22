@@ -9,8 +9,8 @@ from __future__ import annotations
 import argparse
 import sys
 
-from src.wordbank.words import get_random_word, get_word
-from src.pipeline import run_single_word
+from backend.wordbank.words import get_random_word, get_word
+from backend.pipeline import run_single_word
 
 _BANNER = r"""
 ╔══════════════════════════════════════════════════════╗

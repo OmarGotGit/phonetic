@@ -1,8 +1,8 @@
-"""Tests for src.wordbank.words."""
+"""Tests for backend.wordbank.words."""
 
 import pytest
 
-from src.wordbank.words import WordEntry, get_random_word, get_word
+from backend.wordbank.words import WordEntry, get_random_word, get_word
 
 
 class TestGetWord:

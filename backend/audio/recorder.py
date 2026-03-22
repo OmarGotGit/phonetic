@@ -7,7 +7,7 @@ import numpy as np
 import sounddevice as sd
 import soundfile as sf
 
-from src.config import (
+from backend.config import (
     CHANNELS,
     MAX_RECORDING_SECONDS,
     SAMPLE_RATE,

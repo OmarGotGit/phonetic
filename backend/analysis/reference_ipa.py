@@ -11,7 +11,7 @@ import re
 
 from phonemizer import phonemize
 
-from src.config import PHONEMIZER_BACKEND, PHONEMIZER_LANGUAGE
+from backend.config import PHONEMIZER_BACKEND, PHONEMIZER_LANGUAGE
 
 
 def text_to_ipa(word: str) -> str:

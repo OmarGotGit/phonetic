@@ -11,16 +11,16 @@ Uses a Whisper-IPA + Formant hybrid approach:
 
 from __future__ import annotations
 
-from src.analysis.reference_ipa import text_to_ipa, ipa_to_phoneme_list
-from src.audio.tts import generate_reference_audio
-from src.audio.playback import play_audio
-from src.audio.recorder import record_user
-from src.analysis.transcriber import transcribe_and_align, estimate_phoneme_times, phoneme_weight
-from src.analysis.comparator import compare, ComparisonResult, PhonemeError
-from src.analysis.formant_analyzer import analyze_vowel_formants, FormantResult
-from src.analysis.consonant_analyzer import analyze_consonant, ConsonantResult
-from src.feedback.generator import generate_feedback, generate_feedback_data
-from src.feedback.contrastive_db import lookup
+from backend.analysis.reference_ipa import text_to_ipa, ipa_to_phoneme_list
+from backend.audio.tts import generate_reference_audio
+from backend.audio.playback import play_audio
+from backend.audio.recorder import record_user
+from backend.analysis.transcriber import transcribe_and_align, estimate_phoneme_times, phoneme_weight
+from backend.analysis.comparator import compare, ComparisonResult, PhonemeError
+from backend.analysis.formant_analyzer import analyze_vowel_formants, FormantResult
+from backend.analysis.consonant_analyzer import analyze_consonant, ConsonantResult
+from backend.feedback.generator import generate_feedback, generate_feedback_data
+from backend.feedback.contrastive_db import lookup
 
 # Rounded front vowels that Whisper systematically masks — it outputs the
 # correct German word even when the speaker unrounds or substitutes these.

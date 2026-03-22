@@ -1,0 +1,13 @@
+{
+  "name": "phonetic",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": ".venv\\Scripts\\uvicorn server:app --host 0.0.0.0 --reload",
+    "dev:web": "cd web && npx vite",
+    "build:web": "cd web && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

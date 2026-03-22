@@ -4,10 +4,9 @@ import tempfile
 import os
 import traceback
 
-from src.wordbank.words import get_random_word, get_word, _WORDS
-from src.audio.tts import _generate as _generate_tts
-from src.pipeline import analyze_pronunciation
-from src.api.schemas import WordResponse, PracticeResponse
+from backend.wordbank.words import get_random_word, get_word, _WORDS
+from backend.audio.tts import _generate as _generate_tts
+from backend.api.schemas import WordResponse, PracticeResponse
 
 router = APIRouter(prefix="/api")
 
@@ -52,6 +51,8 @@ async def reference_audio(word: str):
 async def practice(word: str = Form(...), audio: UploadFile = File(...)):
     """Analyze user pronunciation of a word."""
     tmp_path = None
+    from backend.pipeline import analyze_pronunciation
+
     try:
         # Save uploaded audio to a temp file
         suffix = os.path.splitext(audio.filename or ".wav")[1]

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from src.analysis.comparator import ComparisonResult, PhonemeError
-from src.feedback.contrastive_db import lookup
+from backend.analysis.comparator import ComparisonResult, PhonemeError
+from backend.feedback.contrastive_db import lookup
 
 
 @pytest.fixture

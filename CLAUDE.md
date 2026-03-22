@@ -6,6 +6,7 @@ App that helps Egyptian Arabic speakers improve German pronunciation through sci
 
 - **Backend:** Python (FastAPI) — phonetic analysis pipeline
 - **Mobile:** React Native (Expo) — user-facing app
+- **Web:** React (Vite) — browser version
 
 **Target user:** B2-level German speaker, native Egyptian Arabic, free practice mode.
 
@@ -28,6 +29,9 @@ User microphone → Whisper+WhisperX (STT+alignment) → wav2vec2-phoneme (audio
 ## Commands
 
 ```bash
+# Start backend API + web dev server (from root)
+npm run dev
+
 # Start backend API + Expo dev server (from mobile/)
 cd mobile && npm run dev
 

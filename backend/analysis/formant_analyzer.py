@@ -78,7 +78,7 @@ def analyze_vowel_formants(
 
     # Look up expected formant ranges from contrastive DB
     try:
-        from src.feedback.contrastive_db import lookup
+        from backend.feedback.contrastive_db import lookup
     except ImportError:
         return None
 
@@ -167,7 +167,7 @@ def analyze_vowel_formants(
     # Identify what vowel the speaker likely produced (when incorrect)
     likely_actual = None
     if diagnosis != "correct":
-        from src.feedback.contrastive_db import identify_closest_vowel
+        from backend.feedback.contrastive_db import identify_closest_vowel
         likely_actual = identify_closest_vowel(f1_measured, f2_measured)
         # Don't report if it matched the expected phoneme
         if likely_actual == phoneme_ipa:

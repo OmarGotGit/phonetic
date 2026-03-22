@@ -1,8 +1,8 @@
-"""Tests for src.feedback.generator."""
+"""Tests for backend.feedback.generator."""
 
-from src.analysis.comparator import ComparisonResult, PhonemeError
-from src.feedback.contrastive_db import lookup
-from src.feedback.generator import generate_feedback
+from backend.analysis.comparator import ComparisonResult, PhonemeError
+from backend.feedback.contrastive_db import lookup
+from backend.feedback.generator import generate_feedback
 
 
 class TestGermanOutput:

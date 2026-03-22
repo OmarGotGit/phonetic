@@ -1,9 +1,9 @@
-"""Tests for src.analysis.reference_ipa — ipa_to_phoneme_list only.
+"""Tests for backend.analysis.reference_ipa — ipa_to_phoneme_list only.
 
 text_to_ipa is NOT tested here because it requires espeak-ng to be installed.
 """
 
-from src.analysis.reference_ipa import ipa_to_phoneme_list
+from backend.analysis.reference_ipa import ipa_to_phoneme_list
 
 
 class TestDiphthongs:

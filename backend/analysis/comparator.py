@@ -10,8 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
-from src.analysis.reference_ipa import ipa_to_phoneme_list
-from src.feedback.contrastive_db import PhonemeEntry, lookup
+from backend.analysis.reference_ipa import ipa_to_phoneme_list
+from backend.feedback.contrastive_db import PhonemeEntry, lookup
 
 
 # ---------------------------------------------------------------------------

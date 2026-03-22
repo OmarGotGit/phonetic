@@ -1,8 +1,8 @@
-"""Tests for src.analysis.comparator."""
+"""Tests for backend.analysis.comparator."""
 
 import pytest
 
-from src.analysis.comparator import (
+from backend.analysis.comparator import (
     ComparisonResult,
     PhonemeError,
     _sub_cost,

@@ -6,7 +6,7 @@ import numpy as np
 import torch
 import whisper
 
-from src.config import WHISPER_MODEL, SAMPLE_RATE
+from backend.config import WHISPER_MODEL, SAMPLE_RATE
 
 
 # ---------------------------------------------------------------------------

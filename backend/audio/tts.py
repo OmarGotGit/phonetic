@@ -5,7 +5,7 @@ from pathlib import Path
 
 import edge_tts
 
-from src.config import TEMP_DIR, TTS_RATE, TTS_VOICE
+from backend.config import TEMP_DIR, TTS_RATE, TTS_VOICE
 
 
 async def _generate(word: str) -> str:

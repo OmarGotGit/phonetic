@@ -3,7 +3,7 @@
 import librosa
 import sounddevice as sd
 
-from src.config import SAMPLE_RATE
+from backend.config import SAMPLE_RATE
 
 
 def play_audio(path: str) -> None:

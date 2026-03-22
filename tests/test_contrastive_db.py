@@ -1,6 +1,6 @@
-"""Tests for src.feedback.contrastive_db."""
+"""Tests for backend.feedback.contrastive_db."""
 
-from src.feedback.contrastive_db import (
+from backend.feedback.contrastive_db import (
     PhonemeEntry,
     get_all_problematic_phonemes,
     lookup,

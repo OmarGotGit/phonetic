@@ -7,7 +7,7 @@ import pytest
 
 parselmouth = pytest.importorskip("parselmouth", reason="parselmouth not installed")
 
-from src.analysis.formant_analyzer import _diagnose, FormantResult, _ROUNDED_VOWELS
+from backend.analysis.formant_analyzer import _diagnose, FormantResult, _ROUNDED_VOWELS
 
 
 class TestDiagnoseCorrect:

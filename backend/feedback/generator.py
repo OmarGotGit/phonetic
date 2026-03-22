@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from src.analysis.comparator import ComparisonResult, PhonemeError
+from backend.analysis.comparator import ComparisonResult, PhonemeError
 
 
 # ---------------------------------------------------------------------------
