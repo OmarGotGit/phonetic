@@ -17,6 +17,9 @@
     "mobile:ios": "cd mobile && npm run ios",
     "mobile:start": "cd mobile && npm start",
     "install": "npm run backend:install && npm run web:install && npm run mobile:install",
-    "start": "npm run backend:run"
+    "start": "concurrently \"npm run backend:run\" \"npm run web:dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }
