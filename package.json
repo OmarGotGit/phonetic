@@ -12,7 +12,11 @@
     "web:install": "cd web && npm install",
     "web:dev": "cd web && npm run dev",
     "web:build": "cd web && npm run build",
-    "install": "npm run backend:install && npm run web:install",
+    "mobile:install": "cd mobile && npm install",
+    "mobile:android": "cd mobile && npm run android",
+    "mobile:ios": "cd mobile && npm run ios",
+    "mobile:start": "cd mobile && npm start",
+    "install": "npm run backend:install && npm run web:install && npm run mobile:install",
     "start": "npm run backend:run"
   }
 }
