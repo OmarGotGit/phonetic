@@ -20,6 +20,8 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "corsheaders",
     "django_celery_results",
+    # Local
+    "training",
 ]
 
 MIDDLEWARE = [
