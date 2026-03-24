@@ -1,0 +1,15 @@
+{
+  "name": "phonetic",
+  "private": true,
+  "scripts": {
+    "backend:install": "pip install -r backend/requirements.txt",
+    "backend:run": "python backend/manage.py runserver",
+    "backend:migrate": "python backend/manage.py migrate",
+    "backend:makemigrations": "python backend/manage.py makemigrations",
+    "backend:check": "python backend/manage.py check",
+    "backend:shell": "python backend/manage.py shell",
+    "backend:celery": "cd backend && celery -A config worker -l info",
+    "install": "npm run backend:install",
+    "start": "npm run backend:run"
+  }
+}

@@ -1,0 +1,6 @@
+Django==5.2.*
+djangorestframework==3.*
+drf-spectacular==0.*
+django-cors-headers==4.*
+celery[redis]==5.*
+django-celery-results==2.*
