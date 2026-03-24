@@ -2,17 +2,67 @@ from django.core.management.base import BaseCommand
 
 from training.models import MinimalPair
 
+# /p/ vs /b/ minimal pairs for perception training.
+# word_a always carries /p/, word_b carries /b/.
+# At least one side is a real German word; the other follows
+# German phonotactics so TTS produces a natural contrast.
+
 PAIRS = [
+    # === Word-initial /p/ vs /b/ (10) ===
     ("Park", "Bark"),
     ("Paar", "Bar"),
     ("Pass", "Bass"),
     ("Pein", "Bein"),
+    ("Pier", "Bier"),
+    ("Pest", "Best"),
     ("Pall", "Ball"),
-    ("Pracht", "Bracht"),
-    ("Preis", "Breis"),
     ("Prise", "Brise"),
-    ("packen", "backen"),
-    ("Puppe", "Buppe"),
+    ("Platt", "Blatt"),
+    ("Praun", "Braun"),
+    # === Intervocalic /p/ vs /b/ (15) ===
+    ("Lippe", "Libbe"),
+    ("Kappe", "Kabbe"),
+    ("Rippe", "Ribbe"),
+    ("Suppe", "Subbe"),
+    ("Mappe", "Mabbe"),
+    ("Knappe", "Knabbe"),
+    ("Kuppe", "Kubbe"),
+    ("Sippe", "Sibbe"),
+    ("Kippen", "Kibben"),
+    ("Tippen", "Tibben"),
+    ("Raupen", "Rauben"),
+    ("Kneipen", "Kneiben"),
+    ("Stoppen", "Stobben"),
+    ("Klappen", "Klabben"),
+    ("Schuppen", "Schubben"),
+    # === Post-nasal: /mp/ vs /mb/ (10) ===
+    ("Lampe", "Lambe"),
+    ("Rampe", "Rambe"),
+    ("Pumpe", "Pumbe"),
+    ("Stumpen", "Stumben"),
+    ("Kampe", "Kambe"),
+    ("Stampen", "Stamben"),
+    ("Klempen", "Klemben"),
+    ("Schimper", "Schimber"),
+    ("Hamper", "Hamber"),
+    ("Dumpf", "Dumbf"),
+    # === Post-liquid: /rp/ vs /rb/ and /lp/ vs /lb/ (10) ===
+    ("Harpe", "Harbe"),
+    ("Karpen", "Karben"),
+    ("Werpen", "Werben"),
+    ("Scherpe", "Scherbe"),
+    ("Korpen", "Korben"),
+    ("Welpe", "Welbe"),
+    ("Talpen", "Talben"),
+    ("Kalpe", "Kalbe"),
+    ("Schmelpen", "Schmelben"),
+    ("Gulpen", "Gulben"),
+    # === Post-sibilant: /sp/ vs /sb/ (5) ===
+    ("Wespe", "Wesbe"),
+    ("Kasper", "Kasber"),
+    ("Raspel", "Rasbel"),
+    ("Knisper", "Knisber"),
+    ("Lispen", "Lisben"),
 ]
 
 
