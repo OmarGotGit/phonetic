@@ -47,14 +47,18 @@ class Trial(models.Model):
 
     session = models.ForeignKey(Session, on_delete=models.CASCADE, related_name="trials")
     pair = models.ForeignKey(MinimalPair, on_delete=models.CASCADE)
-    presented = models.CharField(
-        max_length=10,
-        help_text="'same_a', 'same_b', or 'different'",
-    )
-    answer = models.CharField(
-        max_length=10,
-        help_text="'same' or 'different'",
-    )
+    PRESENTED_CHOICES = [
+        ("same_a", "same_a"),
+        ("same_b", "same_b"),
+        ("different", "different"),
+    ]
+    ANSWER_CHOICES = [
+        ("same", "same"),
+        ("different", "different"),
+    ]
+
+    presented = models.CharField(max_length=10, choices=PRESENTED_CHOICES)
+    answer = models.CharField(max_length=10, choices=ANSWER_CHOICES)
     correct = models.BooleanField()
     created_at = models.DateTimeField(auto_now_add=True)
 
