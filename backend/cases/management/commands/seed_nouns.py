@@ -84,7 +84,7 @@ NOUNS = [
     ("Stunde", "F"),
     ("Tasche", "F"),
     ("Tochter", "F"),
-    ("Tuer", "F"),
+    ("Tür", "F"),
     ("Uhr", "F"),
     ("Woche", "F"),
     ("Wohnung", "F"),
@@ -155,7 +155,7 @@ NOUNS = [
     ("Rezept", "N"),
     ("Schild", "N"),
     ("Sofa", "N"),
-    ("Stueck", "N"),
+    ("Stück", "N"),
     ("Telefon", "N"),
     ("Ticket", "N"),
     ("Tor", "N"),
@@ -170,7 +170,8 @@ class Command(BaseCommand):
         created = 0
         for word, gender in NOUNS:
             _, was_created = Noun.objects.get_or_create(
-                word=word, defaults={"gender": gender},
+                word=word,
+                defaults={"gender": gender},
             )
             if was_created:
                 created += 1
@@ -180,7 +181,9 @@ class Command(BaseCommand):
             "F": Noun.objects.filter(gender="F").count(),
             "N": Noun.objects.filter(gender="N").count(),
         }
-        self.stdout.write(self.style.SUCCESS(
-            f"Seeded {created} new nouns ({total} total: "
-            f"{by_gender['M']}M, {by_gender['F']}F, {by_gender['N']}N)."
-        ))
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Seeded {created} new nouns ({total} total: "
+                f"{by_gender['M']}M, {by_gender['F']}F, {by_gender['N']}N)."
+            )
+        )

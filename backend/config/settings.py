@@ -1,10 +1,6 @@
-import os
 from pathlib import Path
 
-from dotenv import load_dotenv
-
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = "django-insecure-CHANGE-ME-before-production"
 
@@ -26,7 +22,6 @@ INSTALLED_APPS = [
     "django_celery_results",
     # Local
     "cases",
-    "tts",
 ]
 
 MIDDLEWARE = [
@@ -97,7 +92,3 @@ CELERY_RESULT_SERIALIZER = "json"
 # Media
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
-
-# Azure Speech
-AZURE_SPEECH_KEY = os.environ.get("AZURE_SPEECH_KEY", "")
-AZURE_SPEECH_REGION = os.environ.get("AZURE_SPEECH_REGION", "")

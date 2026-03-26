@@ -31,7 +31,7 @@ export default function Placement() {
   useEffect(() => {
     const done = localStorage.getItem(STORAGE_KEYS.PLACEMENT_DONE);
     if (done) {
-      navigate("/cases", { replace: true });
+      navigate("/cases/placement/result", { replace: true });
       return;
     }
     getPlacementNouns()

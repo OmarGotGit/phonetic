@@ -2,7 +2,7 @@ import type { AnswerFeedback } from "../../types/cases";
 import { useAudioPlayer } from "../../hooks/useAudioPlayer";
 
 function audioUrlForWord(word: string) {
-  return `/media/audio/cases/${word.toLowerCase()}.mp3`;
+  return `/media/audio/cases/${word.toLowerCase()}.ogg`;
 }
 
 interface Props {

@@ -4,5 +4,3 @@ drf-spectacular==0.*
 django-cors-headers==4.*
 celery[redis]==5.*
 django-celery-results==2.*
-azure-cognitiveservices-speech==1.*
-python-dotenv==1.*

@@ -8,7 +8,7 @@ interface Props {
 }
 
 function audioUrlForWord(word: string) {
-  return `/media/audio/cases/${word.toLowerCase()}.mp3`;
+  return `/media/audio/cases/${word.toLowerCase()}.ogg`;
 }
 
 export default function TrialFeedback({ feedback, hints }: Props) {

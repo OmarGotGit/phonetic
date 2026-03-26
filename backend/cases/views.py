@@ -48,7 +48,7 @@ class CaseSessionViewSet(
                 {
                     "id": n.id,
                     "word": n.word,
-                    "audio_url": f"/media/audio/cases/{n.word.lower()}.mp3",
+                    "audio_url": f"/media/audio/cases/{n.word.lower()}.ogg",
                 }
                 for n in nouns
             ],

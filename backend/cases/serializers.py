@@ -13,7 +13,7 @@ class NounSerializer(serializers.ModelSerializer):
         fields = ["id", "word", "gender", "article", "audio_url"]
 
     def get_audio_url(self, obj):
-        return f"/media/audio/cases/{obj.word.lower()}.mp3"
+        return f"/media/audio/cases/{obj.word.lower()}.ogg"
 
 
 class AnswerSerializer(serializers.ModelSerializer):
