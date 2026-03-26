@@ -1,5 +1,12 @@
 # Roadmap
 
+## Technical Debt
+
+- **Add DB index to `session_key`** — `CaseSession.session_key` has no database index. Every `detect_error_patterns`, `get_intervention`, and `select_trial` call filters on this column via a JOIN. Add `db_index=True` (or `unique=True`) and generate a migration.
+- **`AudioGenderSort` has no audio playback** — The component is named for an audio-first exercise but contains only drag-and-drop sorting with no audio logic. Either add audio playback or rename the component to match its actual behavior.
+- **Clean up `setTimeout` in `TrialSession`** — The `setTimeout` callback that advances to the next trial can fire after the component unmounts (e.g. if the user navigates away), triggering a wasted network call and stale state updates. Add an `AbortController` or mounted-flag ref for cleanup.
+- **Double queryset evaluation in `get_intervention`** — `len()` on a sliced queryset issues a SQL query without caching results; the subsequent `all(...)` iteration issues a second query. Wrap the sliced queryset in `list()` at assignment time.
+
 ## Future Features
 
 ### Phase 2: Nominative-Only Immersion
