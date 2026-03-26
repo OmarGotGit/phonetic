@@ -11,3 +11,4 @@ Pronunciation trainer for Egyptian Arabic speakers learning German.
 ## Conventions
 
 - **Python models:** Prefer `__repr__` over `__str__` when only one is defined.
+- **Git:** Never commit unless explicitly asked to.
