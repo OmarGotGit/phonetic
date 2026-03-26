@@ -6,7 +6,7 @@ Pronunciation trainer for Egyptian Arabic speakers learning German.
 
 - **Backend:** Python / Django / Django REST Framework
 - **Web frontend:** React / TypeScript / Vite
-- **Mobile:** React Native / Expo (iOS + Android)
+
 
 ## Conventions
 
