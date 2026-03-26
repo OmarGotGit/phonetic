@@ -5,12 +5,18 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from .models import Answer, CaseSession, Noun
+from .placement import get_placement_nouns, score_placement
 from .serializers import (
     AnswerFeedbackSerializer,
     AnswerSubmitSerializer,
     CaseSessionSerializer,
+    NounSerializer,
+    PlacementNounSerializer,
+    PlacementResultSerializer,
+    PlacementSubmitSerializer,
     TrialResponseSerializer,
 )
+from .error_analysis import detect_error_patterns, get_intervention
 from .trial_engine import evaluate_answers, select_trial
 
 
@@ -67,6 +73,7 @@ class CaseSessionViewSet(
         # Look up the nouns
         noun_ids = [p["noun_id"] for p in placements]
         nouns = list(Noun.objects.filter(id__in=noun_ids))
+        nouns_map = {n.id: n for n in nouns}
         if len(nouns) != 3:
             return Response(
                 {"detail": "One or more noun IDs are invalid."},
@@ -91,4 +98,62 @@ class CaseSessionViewSet(
             )
 
         feedback = AnswerFeedbackSerializer(results, many=True)
-        return Response(feedback.data, status=status.HTTP_201_CREATED)
+
+        # Check for error patterns and interventions
+        error_patterns = detect_error_patterns(session.session_key)
+        hints = []
+        for r in results:
+            if not r["is_correct"]:
+                noun = nouns_map.get(r["noun_id"])
+                if noun:
+                    intervention = get_intervention(session.session_key, noun)
+                    if intervention:
+                        hints.append(intervention)
+
+        response_data = {"results": feedback.data}
+        if error_patterns:
+            response_data["error_patterns"] = error_patterns
+        if hints:
+            response_data["hints"] = hints
+
+        return Response(response_data, status=status.HTTP_201_CREATED)
+
+
+class PlacementViewSet(viewsets.ViewSet):
+    """Onboarding placement test to gauge initial gender knowledge."""
+
+    @action(detail=False, methods=["get"], url_path="nouns")
+    def get_nouns(self, request):
+        """Return 8 nouns for the placement test."""
+        nouns = get_placement_nouns()
+        serializer = PlacementNounSerializer(nouns, many=True)
+        return Response(serializer.data)
+
+    @action(detail=False, methods=["post"], url_path="submit")
+    def submit(self, request):
+        """Submit 8 placement answers and receive scoring."""
+        serializer = PlacementSubmitSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        answers_data = serializer.validated_data["answers"]
+
+        # Look up nouns to get expected articles
+        noun_ids = [a["noun_id"] for a in answers_data]
+        nouns = {n.id: n for n in Noun.objects.filter(id__in=noun_ids)}
+
+        scored_answers = []
+        for a in answers_data:
+            noun = nouns.get(a["noun_id"])
+            if not noun:
+                return Response(
+                    {"detail": f"Invalid noun_id: {a['noun_id']}"},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            scored_answers.append({
+                "noun_id": noun.id,
+                "given": a["given"],
+                "expected": noun.get_article(),
+            })
+
+        result = score_placement(scored_answers)
+        return Response(PlacementResultSerializer(result).data)

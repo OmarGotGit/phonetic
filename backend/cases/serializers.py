@@ -70,3 +70,28 @@ class AnswerFeedbackSerializer(serializers.Serializer):
     expected = serializers.CharField()
     given = serializers.CharField()
     is_correct = serializers.BooleanField()
+
+
+class PlacementNounSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    word = serializers.CharField()
+
+
+class PlacementAnswerSerializer(serializers.Serializer):
+    noun_id = serializers.IntegerField()
+    given = serializers.ChoiceField(choices=["der", "die", "das"])
+
+
+class PlacementSubmitSerializer(serializers.Serializer):
+    session_key = serializers.CharField()
+    answers = PlacementAnswerSerializer(many=True)
+
+    def validate_answers(self, value):
+        if len(value) != 8:
+            raise serializers.ValidationError("Exactly 8 answers required.")
+        return value
+
+
+class PlacementResultSerializer(serializers.Serializer):
+    batch_size = serializers.IntegerField()
+    neuter_boost = serializers.BooleanField()

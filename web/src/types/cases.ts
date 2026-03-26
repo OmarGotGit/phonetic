@@ -28,6 +28,21 @@ export interface AnswerFeedback {
   is_correct: boolean;
 }
 
+export interface PlacementNoun {
+  id: number;
+  word: string;
+}
+
+export interface PlacementAnswer {
+  noun_id: number;
+  given: "der" | "die" | "das";
+}
+
+export interface PlacementResult {
+  batch_size: number;
+  neuter_boost: boolean;
+}
+
 export interface CaseSession {
   id: number;
   session_key: string;
