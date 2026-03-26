@@ -1,7 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
-import PerceptionTraining from "./pages/perception/PerceptionTraining";
 import Placement from "./pages/cases/Placement";
 import PlacementResult from "./pages/cases/PlacementResult";
 import TrialSession from "./pages/cases/TrialSession";
@@ -12,7 +11,6 @@ function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="perception" element={<PerceptionTraining />} />
         <Route
           path="cases"
           element={<Navigate to="/cases/placement" replace />}
