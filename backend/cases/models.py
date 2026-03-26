@@ -16,7 +16,7 @@ class Noun(models.Model):
     class Meta:
         ordering = ["word"]
 
-    def __str__(self):
+    def __repr__(self):
         return f"{self.get_article()} {self.word}"
 
     def get_article(self):
@@ -35,7 +35,7 @@ class CaseSession(models.Model):
     class Meta:
         ordering = ["-created_at"]
 
-    def __str__(self):
+    def __repr__(self):
         return f"CaseSession {self.pk} ({self.correct_count}/{self.trial_count})"
 
 
@@ -52,6 +52,6 @@ class Answer(models.Model):
     class Meta:
         ordering = ["created_at"]
 
-    def __str__(self):
+    def __repr__(self):
         mark = "Y" if self.is_correct else "N"
         return f"[{mark}] {self.noun.word}: {self.given} (expected {self.expected})"

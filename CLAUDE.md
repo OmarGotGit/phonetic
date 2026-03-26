@@ -7,3 +7,7 @@ Pronunciation trainer for Egyptian Arabic speakers learning German.
 - **Backend:** Python / Django / Django REST Framework
 - **Web frontend:** React / TypeScript / Vite
 - **Mobile:** React Native / Expo (iOS + Android)
+
+## Conventions
+
+- **Python models:** Prefer `__repr__` over `__str__` when only one is defined.
