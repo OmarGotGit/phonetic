@@ -45,7 +45,11 @@ class CaseSessionViewSet(
         nouns = select_trial(session)
         data = {
             "nouns": [
-                {"id": n.id, "word": n.word}
+                {
+                    "id": n.id,
+                    "word": n.word,
+                    "audio_url": f"/media/audio/cases/{n.word.lower()}.mp3",
+                }
                 for n in nouns
             ],
         }

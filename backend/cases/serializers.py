@@ -6,10 +6,14 @@ from .models import Answer, CaseSession, Noun
 
 class NounSerializer(serializers.ModelSerializer):
     article = serializers.CharField(source="get_article", read_only=True)
+    audio_url = serializers.SerializerMethodField()
 
     class Meta:
         model = Noun
-        fields = ["id", "word", "gender", "article"]
+        fields = ["id", "word", "gender", "article", "audio_url"]
+
+    def get_audio_url(self, obj):
+        return f"/media/audio/cases/{obj.word.lower()}.mp3"
 
 
 class AnswerSerializer(serializers.ModelSerializer):
@@ -44,6 +48,7 @@ class CaseSessionSerializer(serializers.ModelSerializer):
 class TrialNounSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     word = serializers.CharField()
+    audio_url = serializers.CharField()
 
 
 class TrialResponseSerializer(serializers.Serializer):
