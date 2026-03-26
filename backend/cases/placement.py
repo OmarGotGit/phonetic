@@ -1,18 +1,23 @@
 import random
 
+from .constants import (
+    PLACEMENT_FEM_COUNT,
+    PLACEMENT_MASC_COUNT,
+    PLACEMENT_NEUT_COUNT,
+    ids_by_gender,
+)
 from .models import Noun
 
 
 def get_placement_nouns():
     """Return 8 nouns for the placement test: 3 masc, 2 fem, 3 neuter."""
-    masc = list(Noun.objects.filter(gender="M").values_list("id", flat=True))
-    fem = list(Noun.objects.filter(gender="F").values_list("id", flat=True))
-    neut = list(Noun.objects.filter(gender="N").values_list("id", flat=True))
+    all_noun_rows = Noun.objects.values_list("id", "gender")
+    gender_ids = ids_by_gender(all_noun_rows)
 
     chosen_ids = (
-        random.sample(masc, min(3, len(masc)))
-        + random.sample(fem, min(2, len(fem)))
-        + random.sample(neut, min(3, len(neut)))
+        random.sample(gender_ids["M"], min(PLACEMENT_MASC_COUNT, len(gender_ids["M"])))
+        + random.sample(gender_ids["F"], min(PLACEMENT_FEM_COUNT, len(gender_ids["F"])))
+        + random.sample(gender_ids["N"], min(PLACEMENT_NEUT_COUNT, len(gender_ids["N"])))
     )
     random.shuffle(chosen_ids)
 

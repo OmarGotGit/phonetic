@@ -55,11 +55,6 @@
   }
 }
 
-.word-separator {
-  font-size: 24px;
-  color: var(--text);
-}
-
 .progress {
   font-size: 14px;
   color: var(--text);
@@ -109,19 +104,6 @@
   }
 }
 
-.feedback {
-  font-size: 18px;
-  min-height: 28px;
-}
-
-.feedback-correct {
-  color: var(--accent);
-}
-
-.feedback-incorrect {
-  color: var(--text);
-}
-
 .score {
   font-family: var(--heading);
   font-size: 72px;
@@ -136,15 +118,6 @@
 
 .result-label {
   font-size: 20px;
-  color: var(--text);
-}
-
-.result-pass {
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.result-fail {
   color: var(--text);
 }
 

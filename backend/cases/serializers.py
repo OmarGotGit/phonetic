@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from .constants import PLACEMENT_NOUN_COUNT, TRIAL_NOUN_COUNT
 from .models import Answer, CaseSession, Noun
 
 
@@ -54,13 +55,17 @@ class PlacementSerializer(serializers.Serializer):
     bucket = serializers.ChoiceField(choices=["der", "die", "das"])
 
 
+def _require_exact_count(value, count, label):
+    if len(value) != count:
+        raise serializers.ValidationError(f"Exactly {count} {label} required.")
+    return value
+
+
 class AnswerSubmitSerializer(serializers.Serializer):
     placements = PlacementSerializer(many=True)
 
     def validate_placements(self, value):
-        if len(value) != 3:
-            raise serializers.ValidationError("Exactly 3 placements required.")
-        return value
+        return _require_exact_count(value, TRIAL_NOUN_COUNT, "placements")
 
 
 class AnswerFeedbackSerializer(serializers.Serializer):
@@ -86,9 +91,7 @@ class PlacementSubmitSerializer(serializers.Serializer):
     answers = PlacementAnswerSerializer(many=True)
 
     def validate_answers(self, value):
-        if len(value) != 8:
-            raise serializers.ValidationError("Exactly 8 answers required.")
-        return value
+        return _require_exact_count(value, PLACEMENT_NOUN_COUNT, "answers")
 
 
 class PlacementResultSerializer(serializers.Serializer):

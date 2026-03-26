@@ -1,6 +1,5 @@
 import { useState } from "react";
-
-const STORAGE_KEY = "phonetic_session_key";
+import { STORAGE_KEYS } from "../storage";
 
 function generateUUID(): string {
   return crypto.randomUUID();
@@ -8,10 +7,10 @@ function generateUUID(): string {
 
 export function useSessionKey(): string {
   const [key] = useState(() => {
-    const existing = localStorage.getItem(STORAGE_KEY);
+    const existing = localStorage.getItem(STORAGE_KEYS.SESSION_KEY);
     if (existing) return existing;
     const newKey = generateUUID();
-    localStorage.setItem(STORAGE_KEY, newKey);
+    localStorage.setItem(STORAGE_KEYS.SESSION_KEY, newKey);
     return newKey;
   });
   return key;

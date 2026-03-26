@@ -1,7 +1,7 @@
 export interface Noun {
   id: number;
   word: string;
-  gender: string;
+  gender: "M" | "F" | "N";
   article: string;
 }
 

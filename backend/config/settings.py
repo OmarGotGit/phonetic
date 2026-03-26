@@ -21,7 +21,6 @@ INSTALLED_APPS = [
     "corsheaders",
     "django_celery_results",
     # Local
-    "training",
     "cases",
 ]
 
@@ -93,3 +92,7 @@ CELERY_RESULT_SERIALIZER = "json"
 # Media
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+# Azure Speech
+AZURE_SPEECH_KEY = "<key>"
+AZURE_SPEECH_REGION = "<region>"

@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { STORAGE_KEYS } from "../../storage";
 import type { PlacementResult as PlacementResultType } from "../../types/cases";
 
 export default function PlacementResult() {
   const [result, setResult] = useState<PlacementResultType | null>(null);
 
   useEffect(() => {
-    const stored = localStorage.getItem("phonetic_placement_result");
+    const stored = localStorage.getItem(STORAGE_KEYS.PLACEMENT_RESULT);
     if (stored) {
       setResult(JSON.parse(stored));
     }

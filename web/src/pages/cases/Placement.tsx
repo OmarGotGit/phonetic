@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { getPlacementNouns, submitPlacement } from "../../api/cases";
 import { useSessionKey } from "../../hooks/useSessionKey";
+import { STORAGE_KEYS } from "../../storage";
 import type { PlacementNoun, PlacementAnswer } from "../../types/cases";
 
 const FEEDBACK_DELAY_MS = 1500;
@@ -28,7 +29,7 @@ export default function Placement() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const done = localStorage.getItem("phonetic_placement_done");
+    const done = localStorage.getItem(STORAGE_KEYS.PLACEMENT_DONE);
     if (done) {
       navigate("/cases", { replace: true });
       return;
@@ -58,9 +59,9 @@ export default function Placement() {
           // Submit all answers
           submitPlacement(sessionKey, newAnswers)
             .then((result) => {
-              localStorage.setItem("phonetic_placement_done", "true");
+              localStorage.setItem(STORAGE_KEYS.PLACEMENT_DONE, "true");
               localStorage.setItem(
-                "phonetic_placement_result",
+                STORAGE_KEYS.PLACEMENT_RESULT,
                 JSON.stringify(result),
               );
               navigate("/cases/placement/result");

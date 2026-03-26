@@ -1,7 +1,8 @@
 import random
 
-from django.db.models import Count, Q
+from django.db.models import Count
 
+from .constants import ids_by_gender
 from .models import Answer, Noun
 
 
@@ -52,14 +53,13 @@ def select_trial(session):
     error_weights = _get_error_weights(session.session_key)
     previous = _get_previous_noun_ids(session)
 
-    masc_ids = list(Noun.objects.filter(gender="M").values_list("id", flat=True))
-    fem_ids = list(Noun.objects.filter(gender="F").values_list("id", flat=True))
-    neut_ids = list(Noun.objects.filter(gender="N").values_list("id", flat=True))
+    all_noun_rows = Noun.objects.values_list("id", "gender")
+    ids_by_gender_ = ids_by_gender(all_noun_rows)
 
     chosen_ids = [
-        _weighted_choice(masc_ids, error_weights, exclude=previous),
-        _weighted_choice(fem_ids, error_weights, exclude=previous),
-        _weighted_choice(neut_ids, error_weights, exclude=previous),
+        _weighted_choice(ids_by_gender_["M"], error_weights, exclude=previous),
+        _weighted_choice(ids_by_gender_["F"], error_weights, exclude=previous),
+        _weighted_choice(ids_by_gender_["N"], error_weights, exclude=previous),
     ]
     random.shuffle(chosen_ids)
 

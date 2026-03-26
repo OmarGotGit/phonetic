@@ -4,6 +4,7 @@ from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
+from .constants import TRIAL_NOUN_COUNT
 from .models import Answer, CaseSession, Noun
 from .placement import get_placement_nouns, score_placement
 from .serializers import (
@@ -70,7 +71,7 @@ class CaseSessionViewSet(
         noun_ids = [p["noun_id"] for p in placements]
         nouns = list(Noun.objects.filter(id__in=noun_ids))
         nouns_map = {n.id: n for n in nouns}
-        if len(nouns) != 3:
+        if len(nouns) != TRIAL_NOUN_COUNT:
             return Response(
                 {"detail": "One or more noun IDs are invalid."},
                 status=status.HTTP_400_BAD_REQUEST,

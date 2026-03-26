@@ -46,21 +46,6 @@
   color: var(--text-h);
 }
 
-.replay-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 14px;
-  color: var(--text);
-  padding: 2px 6px;
-  border-radius: 4px;
-
-  &:hover {
-    background: var(--accent-bg);
-    color: var(--accent);
-  }
-}
-
 .buckets {
   display: flex;
   gap: 12px;
