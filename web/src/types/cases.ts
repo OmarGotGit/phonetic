@@ -8,6 +8,7 @@ export interface Noun {
 export interface TrialNoun {
   id: number;
   word: string;
+  audio_url: string;
 }
 
 export interface TrialResponse {

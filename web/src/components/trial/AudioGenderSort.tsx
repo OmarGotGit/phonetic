@@ -1,5 +1,6 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import type { Placement, TrialNoun } from "../../types/cases";
+import { useAudioPlayer } from "../../hooks/useAudioPlayer";
 
 type Bucket = "der" | "die" | "das";
 const BUCKETS: Bucket[] = ["der", "die", "das"];
@@ -12,6 +13,27 @@ interface Props {
 export default function AudioGenderSort({ nouns, onSubmit }: Props) {
   const [placements, setPlacements] = useState<Record<number, Bucket>>({});
   const [draggedNoun, setDraggedNoun] = useState<number | null>(null);
+  const { play, playingUrl } = useAudioPlayer();
+
+  useEffect(() => {
+    let cancelled = false;
+    async function playAll() {
+      for (const noun of nouns) {
+        if (cancelled) break;
+        try {
+          await play(noun.audio_url);
+        } catch {
+          // skip if audio fails
+        }
+        if (cancelled) break;
+        await new Promise((r) => setTimeout(r, 500));
+      }
+    }
+    playAll();
+    return () => {
+      cancelled = true;
+    };
+  }, [nouns]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleDragStart = useCallback((nounId: number) => {
     setDraggedNoun(nounId);
@@ -71,11 +93,21 @@ export default function AudioGenderSort({ nouns, onSubmit }: Props) {
         {unplacedNouns.map((noun) => (
           <div
             key={noun.id}
-            className="noun-card"
+            className={`noun-card${playingUrl === noun.audio_url ? " playing" : ""}`}
             draggable
             onDragStart={() => handleDragStart(noun.id)}
           >
             <span className="noun-card-word">{noun.word}</span>
+            <button
+              className="btn-speaker"
+              onClick={(e) => {
+                e.stopPropagation();
+                play(noun.audio_url).catch(() => {});
+              }}
+              aria-label={`Play ${noun.word}`}
+            >
+              🔊
+            </button>
           </div>
         ))}
       </div>
