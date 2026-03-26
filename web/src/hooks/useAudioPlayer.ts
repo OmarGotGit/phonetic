@@ -33,23 +33,21 @@ export function useAudioPlayer() {
         setIsPlaying(true);
         setPlayingUrl(url);
 
-        audio.addEventListener("ended", () => {
+        let settled = false;
+        const settle = (fn: () => void) => {
+          if (settled) return;
+          settled = true;
           setIsPlaying(false);
           setPlayingUrl(null);
-          resolve();
-        });
+          fn();
+        };
 
-        audio.addEventListener("error", () => {
-          setIsPlaying(false);
-          setPlayingUrl(null);
-          reject(new Error(`Failed to play ${url}`));
-        });
+        audio.addEventListener("ended", () => settle(resolve));
+        audio.addEventListener("error", () =>
+          settle(() => reject(new Error(`Failed to play ${url}`))),
+        );
 
-        audio.play().catch((err) => {
-          setIsPlaying(false);
-          setPlayingUrl(null);
-          reject(err);
-        });
+        audio.play().catch((err) => settle(() => reject(err)));
       });
     },
     [stop],

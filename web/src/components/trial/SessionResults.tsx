@@ -1,4 +1,9 @@
 import type { AnswerFeedback } from "../../types/cases";
+import { useAudioPlayer } from "../../hooks/useAudioPlayer";
+
+function audioUrlForWord(word: string) {
+  return `/media/audio/cases/${word.toLowerCase()}.mp3`;
+}
 
 interface Props {
   totalCorrect: number;
@@ -13,6 +18,8 @@ export default function SessionResults({
   missedNouns,
   onRestart,
 }: Props) {
+  const { play, playingUrl } = useAudioPlayer();
+
   const pct =
     totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
 
@@ -33,11 +40,21 @@ export default function SessionResults({
         <div className="missed-list">
           <h2>Review these</h2>
           {uniqueMissed.map((m) => (
-            <div key={m.noun_id} className="missed-item">
+            <div
+              key={m.noun_id}
+              className={`missed-item${playingUrl === audioUrlForWord(m.word) ? " playing" : ""}`}
+            >
               <span className="missed-word">
                 {m.expected} {m.word}
               </span>
               <span className="missed-you-said">you said: {m.given}</span>
+              <button
+                className="btn-speaker"
+                onClick={() => play(audioUrlForWord(m.word)).catch(() => {})}
+                aria-label={`Play ${m.word}`}
+              >
+                🔊
+              </button>
             </div>
           ))}
         </div>
