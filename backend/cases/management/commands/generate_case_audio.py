@@ -4,7 +4,8 @@ from django.conf import settings
 from django.core.management.base import BaseCommand
 
 from cases.models import Noun
-from tts.ssml import build_article_noun_ssml
+from tts.ipa import NOUN_IPA
+from tts.ssml import build_word_ssml
 from tts.synthesizer import synthesize_to_file
 
 
@@ -21,8 +22,8 @@ class Command(BaseCommand):
             help="Generate only the first N missing files.",
         )
         parser.add_argument(
-            "--voice", type=str, default="de-DE-ConradNeural",
-            help="Azure TTS voice name (default: de-DE-ConradNeural).",
+            "--voice", type=str, default="de-DE-FlorianMultilingualNeural",
+            help="Azure TTS voice name (default: de-DE-FlorianMultilingualNeural).",
         )
 
     def handle(self, *args, **options):
@@ -44,10 +45,11 @@ class Command(BaseCommand):
                 skipped += 1
                 continue
 
-            ssml = build_article_noun_ssml(noun.get_article(), noun.word, voice=voice)
+            ipa = NOUN_IPA.get(noun.word)
+            ssml = build_word_ssml(noun.word, voice=voice, ipa=ipa)
             synthesize_to_file(ssml, output_path)
             generated += 1
-            self.stdout.write(f"  Generated: {noun.get_article()} {noun.word}")
+            self.stdout.write(f"  Generated: {noun.word}")
 
             if limit and generated >= limit:
                 break
