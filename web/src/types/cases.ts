@@ -8,7 +8,6 @@ export interface Noun {
 export interface TrialNoun {
   id: number;
   word: string;
-  audio_url: string | null;
 }
 
 export interface TrialResponse {
@@ -41,6 +40,24 @@ export interface PlacementAnswer {
 export interface PlacementResult {
   batch_size: number;
   neuter_boost: boolean;
+}
+
+export interface ErrorPattern {
+  pattern: string;
+  rate: number;
+  hint: string;
+}
+
+export interface Hint {
+  noun_id: number;
+  word: string;
+  hint: string;
+}
+
+export interface AnswerResponse {
+  results: AnswerFeedback[];
+  error_patterns?: ErrorPattern[];
+  hints?: Hint[];
 }
 
 export interface CaseSession {

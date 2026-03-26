@@ -44,11 +44,7 @@ class CaseSessionViewSet(
         nouns = select_trial(session)
         data = {
             "nouns": [
-                {
-                    "id": n.id,
-                    "word": n.word,
-                    "audio_url": n.audio.url if hasattr(n, "audio") and n.audio else None,
-                }
+                {"id": n.id, "word": n.word}
                 for n in nouns
             ],
         }

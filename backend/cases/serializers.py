@@ -43,7 +43,6 @@ class CaseSessionSerializer(serializers.ModelSerializer):
 class TrialNounSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     word = serializers.CharField()
-    audio_url = serializers.CharField(allow_null=True)
 
 
 class TrialResponseSerializer(serializers.Serializer):

@@ -1,6 +1,6 @@
 import { apiFetch } from "./client";
 import type {
-  AnswerFeedback,
+  AnswerResponse,
   CaseSession,
   Placement,
   PlacementAnswer,
@@ -41,7 +41,7 @@ export function submitPlacement(
 export function submitAnswer(
   sessionId: number,
   placements: Placement[],
-): Promise<AnswerFeedback[]> {
+): Promise<AnswerResponse> {
   return apiFetch(`/cases/sessions/${sessionId}/answer/`, {
     method: "POST",
     body: JSON.stringify({ placements }),

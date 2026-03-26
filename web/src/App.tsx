@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import PerceptionTraining from "./pages/perception/PerceptionTraining";
 import Placement from "./pages/cases/Placement";
 import PlacementResult from "./pages/cases/PlacementResult";
+import TrialSession from "./pages/cases/TrialSession";
 import "./App.css";
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         />
         <Route path="cases/placement" element={<Placement />} />
         <Route path="cases/placement/result" element={<PlacementResult />} />
+        <Route path="cases/session" element={<TrialSession />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
